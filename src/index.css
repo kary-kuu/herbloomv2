@@ -2534,3 +2534,26 @@ small,
 .sidebar-brand-text strong {
   font-weight: 600 !important;
 }
+
+
+/* HERBLOOM — Lighter Numbers */
+
+.metric-card h2,
+.overview-highlight h2,
+.pro-metric-card h2,
+.metric-value,
+.stat-value,
+.summary-value {
+  font-weight: 400 !important;
+}
+
+/* Product and inventory table values */
+table td {
+  font-weight: 400 !important;
+}
+
+/* Stock quantity badges */
+.stock-badge,
+.stock-count {
+  font-weight: 400 !important;
+}
