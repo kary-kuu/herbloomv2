@@ -2557,3 +2557,172 @@ table td {
 .stock-count {
   font-weight: 400 !important;
 }
+
+
+/* =========================================
+   HERBLOOM — GLOBAL TYPOGRAPHY FIX
+   Larger text + lighter numbers
+   ========================================= */
+
+body,
+.app-shell {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* General text */
+p,
+label,
+input,
+textarea,
+select {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Page headings */
+h1 {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+h2 {
+  font-weight: 500;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
+/* Dashboard */
+.dashboard-welcome h1,
+.pro-dashboard-heading h1 {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.metric-top > span,
+.pro-metric-top {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.metric-card h2,
+.pro-metric-card h2,
+.overview-highlight h2 {
+  font-size: 25px;
+  font-weight: 400 !important;
+}
+
+.panel-heading h3,
+.pro-panel-heading h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.dashboard-table th {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-table td {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Sidebar */
+.sidebar-link {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.sidebar-link.active {
+  font-weight: 500;
+}
+
+.nav-group-title,
+.nav-group-label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Topbar */
+.topbar-breadcrumb,
+.user-profile strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user-profile span {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Buttons */
+button,
+.btn,
+.primary-action,
+.auth-submit {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Numbers and financial values */
+strong,
+b {
+  font-weight: 500;
+}
+
+.metric-card h2,
+.pro-metric-card h2,
+.overview-highlight h2,
+.pro-overview-list b,
+.pro-chart-summary strong,
+.stat-value,
+.metric-value,
+.summary-value {
+  font-weight: 400 !important;
+}
+
+/* Tables */
+table th {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+table td {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Small descriptions */
+.metric-card p,
+.pro-metric-card p,
+.panel-heading p,
+.pro-panel-heading p,
+.pro-order-info span,
+.pro-empty {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Preserve readable text on mobile */
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  .metric-card h2,
+  .pro-metric-card h2 {
+    font-size: 21px;
+  }
+
+  .dashboard-table td,
+  table td {
+    font-size: 13px;
+  }
+}
+
