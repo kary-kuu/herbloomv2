@@ -1,0 +1,789 @@
+
+import { useEffect, useMemo, useState } from 'react';
+import { useApp } from '../context/AppContext';
+
+const money = (value) =>
+  `${new Intl.NumberFormat('en-US').format(Math.round(Number(value) || 0))} Ks`;
+
+const getProductName = (product) =>
+  product.name || product.productName || 'Unnamed Product';
+
+// Keep the same field priority used by the Products page.
+const getProductPrice = (product) =>
+  Number(product.sellingPrice ?? product.price ?? product.salePrice ?? 0);
+
+const getProductCost = (product) =>
+  Number(product.costPrice ?? product.cost ?? 0);
+
+export default function Pricing() {
+  const app = useApp();
+
+  const products = app.products || app.data?.products || [];
+  const updateRecord = app.updateRecord;
+
+  const [selectedId, setSelectedId] = useState(
+    products[0]?.id ? String(products[0].id) : ''
+  );
+
+  const [currentPriceInput, setCurrentPriceInput] = useState(
+    products[0] ? String(getProductPrice(products[0])) : '0'
+  );
+
+  const [packagingCost, setPackagingCost] = useState('0');
+  const [deliveryCost, setDeliveryCost] = useState('0');
+  const [targetMargin, setTargetMargin] = useState('30');
+  const [feeRate, setFeeRate] = useState('0');
+
+  const [isRecommendedPriceSaved, setIsRecommendedPriceSaved] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  const selectedProduct = useMemo(
+    () => products.find((product) => String(product.id) === selectedId),
+    [products, selectedId]
+  );
+
+  // Refresh the editable field whenever the selected product changes.
+  useEffect(() => {
+    if (selectedProduct) {
+      setCurrentPriceInput(String(getProductPrice(selectedProduct)));
+    } else {
+      setCurrentPriceInput('0');
+    }
+  }, [
+    selectedProduct?.id,
+    selectedProduct?.sellingPrice,
+    selectedProduct?.price,
+    selectedProduct?.salePrice,
+  ]);
+
+  const currentPrice = Number(currentPriceInput);
+
+  const productCost = selectedProduct
+    ? getProductCost(selectedProduct)
+    : 0;
+
+  const extraPackaging = Math.max(0, Number(packagingCost) || 0);
+  const extraDelivery = Math.max(0, Number(deliveryCost) || 0);
+  const margin = Number(targetMargin);
+  const fee = Number(feeRate);
+
+  const totalCost = productCost + extraPackaging + extraDelivery;
+
+  const calculationIsValid = Boolean(
+    selectedProduct &&
+    Number.isFinite(productCost) &&
+    productCost > 0 &&
+    Number.isFinite(margin) &&
+    Number.isFinite(fee) &&
+    margin >= 0 &&
+    fee >= 0 &&
+    margin + fee < 100
+  );
+
+  const calculation = useMemo(() => {
+    if (!calculationIsValid) return null;
+
+    const baseCost = totalCost;
+    const recommendedPrice = Math.ceil(
+      baseCost / (1 - (margin + fee) / 100)
+    );
+    const platformFee = recommendedPrice * (fee / 100);
+    const expectedProfit = recommendedPrice - baseCost - platformFee;
+    const actualMargin = recommendedPrice > 0
+      ? (expectedProfit / recommendedPrice) * 100
+      : 0;
+
+    return {
+      productId: selectedProduct.id,
+      productName: getProductName(selectedProduct),
+      currentPrice: Number.isFinite(currentPrice) && currentPrice >= 0 ? currentPrice : 0,
+      productCost,
+      packagingCost: extraPackaging,
+      deliveryCost: extraDelivery,
+      totalCost: baseCost,
+      targetMargin: margin,
+      feeRate: fee,
+      recommendedPrice,
+      platformFee,
+      expectedProfit,
+      actualMargin,
+      saved: isRecommendedPriceSaved,
+    };
+  }, [
+    calculationIsValid,
+    selectedProduct,
+    currentPrice,
+    productCost,
+    extraPackaging,
+    extraDelivery,
+    totalCost,
+    margin,
+    fee,
+    isRecommendedPriceSaved,
+  ]);
+
+
+  const handleSave = () => {
+    if (!calculation || !selectedProduct) return;
+
+    if (String(calculation.productId) !== String(selectedProduct.id)) {
+      setNotice('Please select the product used in this calculation.');
+      return;
+    }
+
+    if (typeof updateRecord !== 'function') {
+      setNotice('Unable to update product. Please check AppContext.');
+      return;
+    }
+
+    const newPrice = calculation.recommendedPrice;
+
+    updateRecord('products', selectedProduct.id, {
+      price: newPrice,
+      sellingPrice: newPrice,
+      salePrice: newPrice,
+    });
+
+    setIsRecommendedPriceSaved(true);
+    setCurrentPriceInput(String(newPrice));
+    setNotice('Selling price successfully updated in Products.');
+  };
+
+  const isCurrentCalculation = Boolean(calculation);
+
+  const formatDifference = (recommended, current) => {
+    const difference = recommended - current;
+
+    if (difference > 0) return `+${money(difference)}`;
+    if (difference < 0) return `-${money(Math.abs(difference))}`;
+    return 'No change';
+  };
+
+  return (
+    <div className="pricing-page">
+      <style>{`
+        .pricing-page {
+          width: 100%;
+          max-width: 1440px;
+          margin: 0 auto;
+          padding: 24px 28px 40px;
+          color: #29243a;
+          font-family: inherit;
+        }
+
+        .pricing-page * { box-sizing: border-box; }
+
+        .pricing-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 16px;
+          margin-bottom: 24px;
+        }
+
+        .pricing-eyebrow {
+          color: #8875b7;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+          margin-bottom: 7px;
+        }
+
+        .pricing-header h1 {
+          font-size: 25px;
+          font-weight: 750;
+          margin: 0 0 6px;
+          letter-spacing: -0.6px;
+        }
+
+        .pricing-header p {
+          color: #858092;
+          font-size: 13px;
+          margin: 0;
+        }
+
+        .pricing-layout {
+          display: grid;
+          grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+          gap: 20px;
+          align-items: start;
+        }
+
+        .pricing-card {
+          background: #fff;
+          border: 1px solid #eeeaf4;
+          border-radius: 15px;
+          padding: 22px;
+          box-shadow: 0 3px 14px rgba(48, 35, 78, .035);
+          min-width: 0;
+        }
+
+        .pricing-card h2 {
+          font-size: 15px;
+          font-weight: 750;
+          margin: 0 0 5px;
+        }
+
+        .pricing-subtitle {
+          color: #898496;
+          font-size: 12px;
+          margin: 0 0 21px;
+        }
+
+        .pricing-field { margin-bottom: 17px; }
+
+        .pricing-field label {
+          display: block;
+          color: #514b60;
+          font-size: 12px;
+          font-weight: 650;
+          margin-bottom: 7px;
+        }
+
+        .pricing-field input,
+        .pricing-field select {
+          width: 100%;
+          height: 42px;
+          border: 1px solid #e8e3ef;
+          background: #fff;
+          border-radius: 9px;
+          padding: 0 12px;
+          color: #302a40;
+          font-size: 13px;
+          outline: none;
+          transition: border-color .2s, box-shadow .2s;
+        }
+
+        .pricing-field input:focus,
+        .pricing-field select:focus {
+          border-color: #a38bcf;
+          box-shadow: 0 0 0 3px rgba(163, 139, 207, .12);
+        }
+
+        .pricing-field small {
+          display: block;
+          color: #9892a2;
+          font-size: 11px;
+          margin-top: 6px;
+        }
+
+        .pricing-two-columns {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 13px;
+        }
+
+        .pricing-product-cost {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: #f8f6fb;
+          border-radius: 10px;
+          padding: 12px 14px;
+          margin: 3px 0 18px;
+          font-size: 12px;
+        }
+
+        .pricing-product-cost span { color: #817a90; }
+        .pricing-product-cost strong { font-size: 13px; }
+
+        .pricing-button {
+          width: 100%;
+          min-height: 43px;
+          border: 0;
+          border-radius: 9px;
+          background: #8065ad;
+          color: white;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background .2s, transform .2s;
+        }
+
+        .pricing-button:hover {
+          background: #6f559b;
+          transform: translateY(-1px);
+        }
+
+        .pricing-button:disabled {
+          opacity: .45;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .pricing-result {
+          background: linear-gradient(145deg, #f5f0fb, #faf8fd);
+          border: 1px solid #eee6f7;
+          border-radius: 12px;
+          padding: 19px;
+          margin-bottom: 16px;
+        }
+
+        .pricing-result-label {
+          color: #76658e;
+          font-size: 11px;
+          font-weight: 700;
+          margin-bottom: 8px;
+        }
+
+        .pricing-result-price {
+          font-size: clamp(25px, 4vw, 32px);
+          font-weight: 800;
+          color: #59427d;
+          letter-spacing: -.8px;
+          overflow-wrap: anywhere;
+        }
+
+        .pricing-result-note {
+          color: #898096;
+          font-size: 11px;
+          margin-top: 5px;
+        }
+
+        .pricing-breakdown {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin: 17px 0;
+        }
+
+        .pricing-breakdown-row {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 12px;
+        }
+
+        .pricing-breakdown-row span { color: #817b8e; }
+        .pricing-breakdown-row strong {
+          color: #393247;
+          text-align: right;
+        }
+
+        .pricing-breakdown-row.total {
+          border-top: 1px solid #eeeaf3;
+          padding-top: 13px;
+          font-weight: 750;
+        }
+
+        .pricing-comparison {
+          border: 1px solid #eeeaf3;
+          border-radius: 11px;
+          overflow: hidden;
+          margin: 18px 0;
+        }
+
+        .pricing-comparison-title {
+          padding: 12px 14px;
+          background: #faf9fc;
+          font-size: 12px;
+          font-weight: 750;
+        }
+
+        .pricing-comparison-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          border-top: 1px solid #f0edf4;
+          font-size: 12px;
+        }
+
+        .pricing-comparison-row span { color: #817b8e; }
+        .pricing-comparison-row strong { text-align: right; }
+
+        .pricing-profit {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          padding: 13px 14px;
+          border-radius: 10px;
+          background: #f2f8f3;
+          color: #376b48;
+          font-size: 12px;
+          margin-bottom: 16px;
+        }
+
+        .pricing-profit strong { font-size: 14px; }
+
+        .pricing-save {
+          background: #4d8061;
+        }
+
+        .pricing-save:hover { background: #3e6d50; }
+
+        .pricing-save:disabled {
+          background: #9baf9f;
+        }
+
+        .pricing-notice {
+          margin-top: 13px;
+          padding: 11px 13px;
+          border-radius: 9px;
+          background: #f5f1fa;
+          color: #695286;
+          font-size: 12px;
+          line-height: 1.5;
+        }
+
+        .pricing-empty {
+          text-align: center;
+          padding: 35px 15px;
+          color: #91899d;
+          font-size: 13px;
+        }
+
+        .pricing-empty strong {
+          display: block;
+          color: #514761;
+          font-size: 14px;
+          margin-bottom: 7px;
+        }
+
+        .pricing-last {
+          margin-top: 20px;
+          border-top: 1px solid #eeeaf3;
+          padding-top: 18px;
+        }
+
+        .pricing-last-heading {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 12px;
+        }
+
+        .pricing-last-heading h3 {
+          font-size: 13px;
+          font-weight: 750;
+          margin: 0;
+        }
+
+        .pricing-last-badge {
+          font-size: 10px;
+          padding: 5px 8px;
+          border-radius: 20px;
+          background: #f1edf8;
+          color: #765c9c;
+          font-weight: 700;
+        }
+
+        .pricing-last-info {
+          padding: 13px;
+          background: #faf9fc;
+          border-radius: 10px;
+        }
+
+        .pricing-last-info p {
+          color: #817b8e;
+          font-size: 11px;
+          margin: 0 0 5px;
+        }
+
+        .pricing-last-info strong {
+          display: block;
+          font-size: 17px;
+          color: #51406f;
+          overflow-wrap: anywhere;
+        }
+
+        .pricing-last-info small {
+          display: block;
+          color: #9690a0;
+          font-size: 10px;
+          margin-top: 7px;
+        }
+
+        @media (max-width: 900px) {
+          .pricing-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+          .pricing-page { padding: 18px 14px 30px; }
+          .pricing-header h1 { font-size: 22px; }
+          .pricing-card { padding: 17px; }
+          .pricing-two-columns { gap: 10px; }
+        }
+      `}</style>
+
+      <div className="pricing-header">
+        <div>
+          <div className="pricing-eyebrow">Finance & Growth</div>
+          <h1>Pricing Calculator</h1>
+          <p>Calculate a profitable selling price for your products.</p>
+        </div>
+      </div>
+
+      {products.length === 0 ? (
+        <div className="pricing-card pricing-empty">
+          <strong>No products found</strong>
+          Add a product in the Products page before using the calculator.
+        </div>
+      ) : (
+        <div className="pricing-layout">
+          <section className="pricing-card">
+            <h2>Price Settings</h2>
+            <p className="pricing-subtitle">
+              သင့် Product ရဲ့ ကုန်ကျစရိတ်နဲ့ ရည်မှန်းထားတဲ့ Profit ကို သတ်မှတ်ပါ။
+            </p>
+
+            <div className="pricing-field">
+              <label>Select Product</label>
+              <select
+                value={selectedId}
+                onChange={(event) => {
+                  setSelectedId(event.target.value);
+                  setIsRecommendedPriceSaved(false);
+                  setNotice('');
+                }}
+              >
+                {products.map((product) => (
+                  <option key={product.id} value={String(product.id)}>
+                    {getProductName(product)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {selectedProduct && (
+              <>
+                <div className="pricing-product-cost">
+                  <span>Product Cost Price</span>
+                  <strong>{money(productCost)}</strong>
+                </div>
+
+                <div className="pricing-field">
+                  <label>Current Selling Price</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={currentPriceInput}
+                    onChange={(event) => {
+                      setCurrentPriceInput(event.target.value);
+                      setIsRecommendedPriceSaved(false);
+                      setNotice('');
+                    }}
+                    placeholder="Enter current selling price"
+                  />
+                  <small>
+                    ဒီဈေးနှုန်းကို comparison အတွက်သာ ပြင်နိုင်ပါတယ်။ Products ထဲမှာ သိမ်းရန် Recommended Price ကို Save လုပ်ပါ။
+                  </small>
+                </div>
+
+                <div className="pricing-two-columns">
+                  <div className="pricing-field">
+                    <label>Packaging Cost (Ks)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={packagingCost}
+                      onChange={(event) => {
+                        setPackagingCost(event.target.value);
+                        setIsRecommendedPriceSaved(false);
+                      }}
+                    />
+                  </div>
+
+                  <div className="pricing-field">
+                    <label>Delivery Cost (Ks)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      value={deliveryCost}
+                      onChange={(event) => {
+                        setDeliveryCost(event.target.value);
+                        setIsRecommendedPriceSaved(false);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="pricing-two-columns">
+                  <div className="pricing-field">
+                    <label>Target Profit Margin (%)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="99"
+                      value={targetMargin}
+                      onChange={(event) => {
+                        setTargetMargin(event.target.value);
+                        setIsRecommendedPriceSaved(false);
+                      }}
+                    />
+                  </div>
+
+                  <div className="pricing-field">
+                    <label>Platform / Payment Fee (%)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      max="99"
+                      value={feeRate}
+                      onChange={(event) => {
+                        setFeeRate(event.target.value);
+                        setIsRecommendedPriceSaved(false);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="pricing-product-cost">
+                  <span>Total Cost per Unit</span>
+                  <strong>{money(totalCost)}</strong>
+                </div>
+
+              </>
+            )}
+
+            {notice && <div className="pricing-notice">{notice}</div>}
+
+            <div className="pricing-last">
+              <div className="pricing-last-heading">
+                <h3>Recommended Price</h3>
+                {calculation && (
+                  <span className="pricing-last-badge">
+                    {calculation.saved ? 'Saved to Products' : 'Live Calculation'}
+                  </span>
+                )}
+              </div>
+
+              {calculation ? (
+                <div className="pricing-last-info">
+                  <p>{calculation.productName}</p>
+                  <strong>{money(calculation.recommendedPrice)}</strong>
+                  <small>Updates automatically as you change the pricing inputs.</small>
+                </div>
+              ) : (
+                <div className="pricing-last-info">
+                  <p>Enter your pricing details.</p>
+                  <small>The recommended price will calculate automatically.</small>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="pricing-card">
+            <h2>Pricing Result</h2>
+            <p className="pricing-subtitle">
+              Your recommended selling price and profit breakdown.
+            </p>
+
+            {!isCurrentCalculation ? (
+              <div className="pricing-empty">
+                <strong>Recommended price will appear here</strong>
+                {!selectedProduct
+                  ? 'Select a product to begin.'
+                  : productCost <= 0
+                    ? 'Please add this product’s Cost Price in Products first.'
+                    : 'Keep the combined margin and fee below 100%.'}
+                {calculation && (
+                  <div style={{ marginTop: 14, fontSize: 11 }}>
+                    Current recommendation: {calculation.productName} —{' '}
+                    {money(calculation.recommendedPrice)}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="pricing-result">
+                  <div className="pricing-result-label">
+                    RECOMMENDED SELLING PRICE
+                  </div>
+                  <div className="pricing-result-price">
+                    {money(calculation.recommendedPrice)}
+                  </div>
+                  <div className="pricing-result-note">
+                    Based on your cost, target margin and fees.
+                  </div>
+                </div>
+
+                <div className="pricing-breakdown">
+                  <div className="pricing-breakdown-row">
+                    <span>Product Cost</span>
+                    <strong>{money(calculation.productCost)}</strong>
+                  </div>
+                  <div className="pricing-breakdown-row">
+                    <span>Packaging Cost</span>
+                    <strong>{money(calculation.packagingCost)}</strong>
+                  </div>
+                  <div className="pricing-breakdown-row">
+                    <span>Delivery Cost</span>
+                    <strong>{money(calculation.deliveryCost)}</strong>
+                  </div>
+                  <div className="pricing-breakdown-row total">
+                    <span>Total Cost</span>
+                    <strong>{money(calculation.totalCost)}</strong>
+                  </div>
+                  <div className="pricing-breakdown-row">
+                    <span>Platform / Payment Fee</span>
+                    <strong>{money(calculation.platformFee)}</strong>
+                  </div>
+                  <div className="pricing-breakdown-row">
+                    <span>Target Profit Margin</span>
+                    <strong>{calculation.targetMargin}%</strong>
+                  </div>
+                </div>
+
+                <div className="pricing-profit">
+                  <span>Expected Profit per Unit</span>
+                  <strong>{money(calculation.expectedProfit)}</strong>
+                </div>
+
+                <div className="pricing-comparison">
+                  <div className="pricing-comparison-title">
+                    Current Price vs Recommended Price
+                  </div>
+                  <div className="pricing-comparison-row">
+                    <span>Current Selling Price</span>
+                    <strong>{money(calculation.currentPrice)}</strong>
+                  </div>
+                  <div className="pricing-comparison-row">
+                    <span>Recommended Price</span>
+                    <strong>{money(calculation.recommendedPrice)}</strong>
+                  </div>
+                  <div className="pricing-comparison-row">
+                    <span>Price Difference</span>
+                    <strong>
+                      {formatDifference(
+                        calculation.recommendedPrice,
+                        calculation.currentPrice
+                      )}
+                    </strong>
+                  </div>
+                  <div className="pricing-comparison-row">
+                    <span>Actual Profit Margin</span>
+                    <strong>
+                      {calculation.actualMargin.toFixed(1)}%
+                    </strong>
+                  </div>
+                </div>
+
+                <button
+                  className="pricing-button pricing-save"
+                  onClick={handleSave}
+                  disabled={calculation.saved}
+                >
+                  {calculation.saved
+                    ? '✓ Price Saved to Products'
+                    : 'Save Recommended Price to Products'}
+                </button>
+
+                <div className="pricing-notice">
+                  {calculation.saved
+                    ? 'ဒီဈေးနှုန်းကို Products page မှာ update လုပ်ပြီးပါပြီ။'
+                    : 'ဒီဈေးနှုန်းကို Products page မှာ မပြောင်းသေးပါဘူး။ Save ကိုနှိပ်မှသာ update ဖြစ်ပါမယ်။'}
+                </div>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
