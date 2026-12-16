@@ -2726,3 +2726,135 @@ table td {
   }
 }
 
+
+/* =========================================
+   HERBLOOM — READABLE TYPOGRAPHY OVERRIDE
+   Apply across all application pages
+========================================= */
+
+/* Default application text */
+.app-shell {
+  font-size: 16px !important;
+  line-height: 1.6;
+}
+
+/* Common text elements across every page */
+.app-shell :is(
+  p, label, td, th, li, small,
+  input, textarea, select, button, a
+) {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.55;
+}
+
+/* Text inside spans — exclude icons and badges */
+.app-shell span:not([class*="icon"]):not([class*="badge"]):not([class*="avatar"]) {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+
+/* Page titles */
+.app-shell h1 {
+  font-size: 30px !important;
+  font-weight: 600 !important;
+  line-height: 1.3;
+}
+
+.app-shell h2 {
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  line-height: 1.35;
+}
+
+.app-shell h3 {
+  font-size: 19px !important;
+  font-weight: 500 !important;
+}
+
+.app-shell h4,
+.app-shell h5,
+.app-shell h6 {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+/* Sidebar */
+.sidebar-link {
+  font-size: 15px !important;
+  min-height: 46px;
+}
+
+.nav-group-title,
+.nav-group-label {
+  font-size: 12px !important;
+}
+
+/* Dashboard metric values */
+.metric-card h2,
+.pro-metric-card h2,
+.overview-highlight h2,
+.pro-overview-list b,
+.pro-chart-summary strong {
+  font-size: 26px !important;
+  font-weight: 400 !important;
+}
+
+/* Table readability */
+table th,
+.dashboard-table th {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+table td,
+.dashboard-table td {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+/* Descriptions and secondary information */
+.metric-card p,
+.pro-metric-card p,
+.panel-heading p,
+.pro-panel-heading p,
+.pro-order-info span,
+.pro-empty {
+  font-size: 14px !important;
+}
+
+/* Buttons */
+.primary-action,
+.auth-submit,
+.sidebar-logout {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+
+/* Tailwind small text utilities */
+.app-shell .text-xs,
+.app-shell .text-sm {
+  font-size: 15px !important;
+}
+
+/* Mobile readability */
+@media (max-width: 768px) {
+  .app-shell h1 {
+    font-size: 25px !important;
+  }
+
+  .app-shell h2 {
+    font-size: 21px !important;
+  }
+
+  .app-shell :is(p, label, td, th, li, small, button, a) {
+    font-size: 14px !important;
+  }
+
+  .metric-card h2,
+  .pro-metric-card h2 {
+    font-size: 21px !important;
+  }
+}
