@@ -2420,3 +2420,61 @@ button,
     display: none;
   }
 }
+
+/* HERBLOOM — Softer Typography */
+
+body {
+  font-family: 'DM Sans', 'Noto Sans Myanmar', sans-serif;
+  font-weight: 400;
+}
+
+/* Main headings */
+.auth-brand h1,
+.auth-heading h2,
+.dashboard-welcome h1,
+.metric-card h2,
+.overview-highlight h2,
+.pro-dashboard-heading h1,
+.pro-metric-card h2 {
+  font-weight: 600;
+}
+
+/* Section headings */
+.panel-heading h3,
+.pro-panel-heading h3 {
+  font-weight: 600;
+}
+
+/* Brand names */
+.sidebar-brand strong,
+.sidebar-brand-text strong {
+  font-weight: 700;
+}
+
+/* General bold text */
+strong,
+b {
+  font-weight: 600;
+}
+
+/* Navigation */
+.sidebar-link,
+.sidebar-link.active {
+  font-weight: 500;
+}
+
+/* Buttons and labels */
+button,
+.primary-action,
+.auth-submit,
+.form-field label {
+  font-weight: 500;
+}
+
+/* Small labels */
+.eyebrow,
+.dashboard-eyebrow,
+.nav-group-title,
+.pro-eyebrow {
+  font-weight: 600;
+}
