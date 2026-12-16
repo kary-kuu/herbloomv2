@@ -869,6 +869,139 @@ export default function Orders() {
           .ho-status-control { grid-template-columns:1fr; }
           .ho-payment-input-row { flex-direction:column; }
         }
+          /* Font size and weight adjustments only */
+
+.hb-orders {
+  font-size: 15px;
+}
+
+.ho-title {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.ho-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ho-primary {
+  font-weight: 500;
+}
+
+.ho-stat-label {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-stat-value {
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.ho-stat-note {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ho-search,
+.ho-filter {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ho-count {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-table th {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ho-table td {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-order-number,
+.ho-customer {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ho-total {
+  font-weight: 600;
+}
+
+.ho-badge {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ho-modal-title {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ho-modal-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-field label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ho-input,
+.ho-select,
+.ho-textarea {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.ho-section-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ho-item-head {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ho-add-item {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ho-total-box span {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-total-box strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ho-detail-row {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ho-payment-box h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ho-note,
+.ho-customer-hint {
+  font-size: 12px;
+  font-weight: 400;
+}
       `}</style>
 
       <div className="ho-header">
