@@ -2478,3 +2478,59 @@ button,
 .pro-eyebrow {
   font-weight: 600;
 }
+
+
+/* HERBLOOM — Light & Clean Typography */
+
+body,
+input,
+textarea,
+select,
+button {
+  font-family: 'DM Sans', 'Noto Sans Myanmar', sans-serif !important;
+  font-weight: 400 !important;
+}
+
+/* Main headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500 !important;
+}
+
+/* Dashboard numbers and metrics */
+.metric-card h2,
+.overview-highlight h2,
+.pro-metric-card h2,
+.dashboard-welcome h1 {
+  font-weight: 500 !important;
+}
+
+/* Navigation and buttons */
+.sidebar-link,
+.sidebar-link.active,
+button,
+.btn,
+.primary-action,
+.auth-submit {
+  font-weight: 500 !important;
+}
+
+/* Bold text */
+strong,
+b {
+  font-weight: 600 !important;
+}
+
+/* Labels and descriptions */
+label,
+p,
+span,
+small,
+.form-field label {
+  font-weight: 400;
+}
+
+/* Keep brand name slightly stronger */
+.sidebar-brand strong,
+.sidebar-brand-text strong {
+  font-weight: 600 !important;
+}
