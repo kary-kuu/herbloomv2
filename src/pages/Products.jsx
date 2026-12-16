@@ -93,10 +93,6 @@ export default function Products() {
     (product) => getStockStatus(product) === 'out'
   );
 
-  const availableProducts = products.filter(
-    (product) => getStockStatus(product) === 'available'
-  );
-
   const categories = useMemo(() => {
     const existing = products
       .map((product) => product.category)
@@ -206,22 +202,16 @@ export default function Products() {
     const productData = {
       name,
       category: form.category,
-
-      // Support both existing and new field names.
       cost,
       costPrice: cost,
       purchasePrice: cost,
-
       price,
       sellingPrice: price,
       salePrice: price,
-
       stock,
       stockQuantity: stock,
-
       lowStockAlert: threshold,
       lowStockThreshold: threshold,
-
       description: form.description.trim(),
       material: form.material.trim(),
       color: form.color.trim(),
@@ -322,11 +312,17 @@ export default function Products() {
           padding:28px 30px;
           font-size:14px;
         }
-        .hb-catalog * { box-sizing:border-box; }
+
+        .hb-catalog * {
+          box-sizing:border-box;
+        }
+
         .hb-catalog button,
         .hb-catalog input,
         .hb-catalog select,
-        .hb-catalog textarea { font:inherit; }
+        .hb-catalog textarea {
+          font:inherit;
+        }
 
         .hc-header {
           display:flex;
@@ -336,6 +332,7 @@ export default function Products() {
           flex-wrap:wrap;
           margin-bottom:22px;
         }
+
         .hc-title {
           font-size:25px;
           line-height:1.3;
@@ -343,7 +340,13 @@ export default function Products() {
           letter-spacing:-.5px;
           margin:0 0 5px;
         }
-        .hc-subtitle { color:var(--c-muted); font-size:13px; margin:0; }
+
+        .hc-subtitle {
+          color:var(--c-muted);
+          font-size:13px;
+          margin:0;
+        }
+
         .hc-primary {
           display:inline-flex;
           align-items:center;
@@ -358,7 +361,10 @@ export default function Products() {
           cursor:pointer;
           transition:background .2s;
         }
-        .hc-primary:hover { background:var(--c-primary-dark); }
+
+        .hc-primary:hover {
+          background:var(--c-primary-dark);
+        }
 
         .hc-stats {
           display:grid;
@@ -366,6 +372,7 @@ export default function Products() {
           gap:13px;
           margin-bottom:21px;
         }
+
         .hc-stat {
           background:white;
           border:1px solid var(--c-border);
@@ -373,13 +380,20 @@ export default function Products() {
           padding:16px 17px;
           min-width:0;
         }
+
         .hc-stat-head {
           display:flex;
           align-items:center;
           justify-content:space-between;
           gap:8px;
         }
-        .hc-stat-label { color:var(--c-muted); font-size:12px; font-weight:550; }
+
+        .hc-stat-label {
+          color:var(--c-muted);
+          font-size:12px;
+          font-weight:550;
+        }
+
         .hc-stat-icon {
           width:32px;
           height:32px;
@@ -391,14 +405,20 @@ export default function Products() {
           color:var(--c-primary);
           font-size:15px;
         }
+
         .hc-stat-value {
           font-size:21px;
-          font-weight:750;
+          font-weight:400;
           margin-top:11px;
-          letter-spacing:-.4px;
+          letter-spacing:-.3px;
           overflow-wrap:anywhere;
         }
-        .hc-stat-note { color:var(--c-muted); font-size:11px; margin-top:3px; }
+
+        .hc-stat-note {
+          color:var(--c-muted);
+          font-size:11px;
+          margin-top:3px;
+        }
 
         .hc-alert {
           display:flex;
@@ -410,6 +430,7 @@ export default function Products() {
           background:#fff8ef;
           border:1px solid #f2e3d0;
         }
+
         .hc-alert-icon {
           width:31px;
           height:31px;
@@ -420,8 +441,19 @@ export default function Products() {
           background:#ffedda;
           color:#b47734;
         }
-        .hc-alert-title { font-size:13px; font-weight:700; color:#74552e; margin-bottom:3px; }
-        .hc-alert-text { font-size:12px; color:#947a5d; line-height:1.6; }
+
+        .hc-alert-title {
+          font-size:13px;
+          font-weight:700;
+          color:#74552e;
+          margin-bottom:3px;
+        }
+
+        .hc-alert-text {
+          font-size:12px;
+          color:#947a5d;
+          line-height:1.6;
+        }
 
         .hc-tabs {
           display:flex;
@@ -429,13 +461,14 @@ export default function Products() {
           border-bottom:1px solid var(--c-border);
           margin-bottom:17px;
         }
+
         .hc-tab {
           border:0;
           background:transparent;
           color:#81798e;
           padding:11px 15px;
           font-size:13px;
-          font-weight:650;
+          font-weight:500;
           border-bottom:2px solid transparent;
           margin-bottom:-1px;
           cursor:pointer;
@@ -443,10 +476,12 @@ export default function Products() {
           align-items:center;
           gap:8px;
         }
+
         .hc-tab.active {
           color:var(--c-primary);
           border-bottom-color:var(--c-primary);
         }
+
         .hc-tab-count {
           min-width:20px;
           padding:2px 6px;
@@ -455,6 +490,7 @@ export default function Products() {
           color:#77658e;
           font-size:10px;
           text-align:center;
+          font-weight:400;
         }
 
         .hc-toolbar {
@@ -464,7 +500,13 @@ export default function Products() {
           gap:9px;
           margin-bottom:13px;
         }
-        .hc-search-wrap { position:relative; flex:1; min-width:190px; }
+
+        .hc-search-wrap {
+          position:relative;
+          flex:1;
+          min-width:190px;
+        }
+
         .hc-search-wrap > i {
           position:absolute;
           left:12px;
@@ -472,6 +514,7 @@ export default function Products() {
           transform:translateY(-50%);
           color:#9a93a5;
         }
+
         .hc-search,
         .hc-select {
           height:39px;
@@ -482,8 +525,16 @@ export default function Products() {
           outline:none;
           padding:0 11px;
         }
-        .hc-search { width:100%; padding-left:34px; }
-        .hc-select { min-width:145px; }
+
+        .hc-search {
+          width:100%;
+          padding-left:34px;
+        }
+
+        .hc-select {
+          min-width:145px;
+        }
+
         .hc-search:focus,
         .hc-select:focus,
         .hc-input:focus,
@@ -492,6 +543,7 @@ export default function Products() {
           box-shadow:0 0 0 3px #8064a81a;
           outline:none;
         }
+
         .hc-result-count {
           color:var(--c-muted);
           font-size:12px;
@@ -505,31 +557,58 @@ export default function Products() {
           border-radius:12px;
           overflow-x:auto;
         }
+
         .hc-table {
           width:100%;
           min-width:760px;
           border-collapse:collapse;
         }
+
         .hc-table th {
           text-align:left;
           color:#898294;
           background:#faf9fc;
           font-size:11px;
-          font-weight:700;
+          font-weight:500;
           padding:13px 14px;
           white-space:nowrap;
         }
+
         .hc-table td {
           padding:14px;
           border-top:1px solid #f1eef4;
           font-size:12px;
           vertical-align:middle;
+          font-weight:400;
         }
-        .hc-table tbody tr:hover { background:#fdfcff; }
-        .hc-product-name { font-size:13px; font-weight:650; color:#393344; }
-        .hc-product-category { font-size:11px; color:#9992a2; margin-top:4px; }
-        .hc-money { white-space:nowrap; font-weight:550; }
-        .hc-profit { white-space:nowrap; color:#43845c; font-weight:650; }
+
+        .hc-table tbody tr:hover {
+          background:#fdfcff;
+        }
+
+        .hc-product-name {
+          font-size:13px;
+          font-weight:600;
+          color:#393344;
+        }
+
+        .hc-product-category {
+          font-size:11px;
+          color:#9992a2;
+          margin-top:4px;
+        }
+
+        .hc-money {
+          white-space:nowrap;
+          font-weight:400;
+        }
+
+        .hc-profit {
+          white-space:nowrap;
+          color:#43845c;
+          font-weight:400;
+        }
+
         .hc-stock {
           display:inline-flex;
           align-items:center;
@@ -537,14 +616,28 @@ export default function Products() {
           border-radius:20px;
           padding:5px 9px;
           font-size:11px;
-          font-weight:650;
+          font-weight:400;
           white-space:nowrap;
           background:#edf7f0;
           color:#398052;
         }
-        .hc-stock.low { background:#fff5e9; color:#b47734; }
-        .hc-stock.out { background:#fff0f1; color:#b64c5a; }
-        .hc-actions { display:flex; gap:6px; align-items:center; }
+
+        .hc-stock.low {
+          background:#fff5e9;
+          color:#b47734;
+        }
+
+        .hc-stock.out {
+          background:#fff0f1;
+          color:#b64c5a;
+        }
+
+        .hc-actions {
+          display:flex;
+          gap:6px;
+          align-items:center;
+        }
+
         .hc-icon-btn {
           width:30px;
           height:30px;
@@ -556,8 +649,15 @@ export default function Products() {
           color:#75658b;
           cursor:pointer;
         }
-        .hc-icon-btn:hover { background:#f6f2fa; }
-        .hc-icon-btn.delete { color:#b65e6a; }
+
+        .hc-icon-btn:hover {
+          background:#f6f2fa;
+        }
+
+        .hc-icon-btn.delete {
+          color:#b65e6a;
+        }
+
         .hc-adjust-btn {
           display:inline-flex;
           align-items:center;
@@ -568,24 +668,34 @@ export default function Products() {
           padding:7px 10px;
           border-radius:7px;
           font-size:11px;
-          font-weight:600;
+          font-weight:500;
           cursor:pointer;
           white-space:nowrap;
         }
-        .hc-adjust-btn:hover { background:#f7f3fb; }
+
+        .hc-adjust-btn:hover {
+          background:#f7f3fb;
+        }
+
         .hc-empty {
           text-align:center;
           padding:42px 16px;
           color:var(--c-muted);
           font-size:13px;
         }
-        .hc-empty i { display:block; font-size:24px; margin-bottom:9px; }
+
+        .hc-empty i {
+          display:block;
+          font-size:24px;
+          margin-bottom:9px;
+        }
+
         .hc-reset {
           border:0;
           background:transparent;
           color:var(--c-primary);
           font-size:12px;
-          font-weight:650;
+          font-weight:500;
           cursor:pointer;
           padding:5px;
         }
@@ -600,6 +710,7 @@ export default function Products() {
           justify-content:center;
           padding:18px;
         }
+
         .hc-modal {
           width:100%;
           max-width:560px;
@@ -610,6 +721,7 @@ export default function Products() {
           padding:24px;
           box-shadow:0 20px 70px #211b2b30;
         }
+
         .hc-modal-head {
           display:flex;
           align-items:flex-start;
@@ -617,8 +729,19 @@ export default function Products() {
           gap:10px;
           margin-bottom:20px;
         }
-        .hc-modal-title { font-size:19px; font-weight:750; margin:0 0 4px; }
-        .hc-modal-subtitle { color:var(--c-muted); font-size:12px; margin:0; }
+
+        .hc-modal-title {
+          font-size:19px;
+          font-weight:600;
+          margin:0 0 4px;
+        }
+
+        .hc-modal-subtitle {
+          color:var(--c-muted);
+          font-size:12px;
+          margin:0;
+        }
+
         .hc-close {
           width:30px;
           height:30px;
@@ -628,14 +751,30 @@ export default function Products() {
           color:#776c84;
           cursor:pointer;
         }
+
         .hc-form-grid {
           display:grid;
           grid-template-columns:1fr 1fr;
           gap:13px;
         }
-        .hc-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
-        .hc-field.full { grid-column:1/-1; }
-        .hc-field label { font-size:12px; font-weight:650; color:#554d61; }
+
+        .hc-field {
+          display:flex;
+          flex-direction:column;
+          gap:6px;
+          min-width:0;
+        }
+
+        .hc-field.full {
+          grid-column:1/-1;
+        }
+
+        .hc-field label {
+          font-size:12px;
+          font-weight:500;
+          color:#554d61;
+        }
+
         .hc-input,
         .hc-textarea {
           width:100%;
@@ -647,9 +786,22 @@ export default function Products() {
           background:white;
           font-size:13px;
         }
-        .hc-input { height:40px; }
-        .hc-textarea { min-height:75px; resize:vertical; }
-        .hc-help { color:#9a93a5; font-size:10px; line-height:1.5; }
+
+        .hc-input {
+          height:40px;
+        }
+
+        .hc-textarea {
+          min-height:75px;
+          resize:vertical;
+        }
+
+        .hc-help {
+          color:#9a93a5;
+          font-size:10px;
+          line-height:1.5;
+        }
+
         .hc-error {
           color:#b64c5a;
           background:#fff0f1;
@@ -659,6 +811,7 @@ export default function Products() {
           font-size:12px;
           margin-top:13px;
         }
+
         .hc-modal-actions {
           display:flex;
           justify-content:flex-end;
@@ -667,6 +820,7 @@ export default function Products() {
           padding-top:16px;
           border-top:1px solid #f0edf3;
         }
+
         .hc-cancel {
           border:1px solid #e8e2ef;
           background:white;
@@ -675,6 +829,7 @@ export default function Products() {
           border-radius:8px;
           cursor:pointer;
         }
+
         .hc-current-stock {
           display:flex;
           justify-content:space-between;
@@ -684,27 +839,82 @@ export default function Products() {
           padding:12px 14px;
           margin-bottom:16px;
         }
-        .hc-current-stock span { color:var(--c-muted); font-size:12px; }
-        .hc-current-stock strong { font-size:15px; }
+
+        .hc-current-stock span {
+          color:var(--c-muted);
+          font-size:12px;
+        }
+
+        .hc-current-stock strong {
+          font-size:15px;
+          font-weight:400;
+        }
 
         @media(max-width:950px) {
-          .hc-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+          .hc-stats {
+            grid-template-columns:repeat(2,minmax(0,1fr));
+          }
         }
+
         @media(max-width:600px) {
-          .hb-catalog { padding:20px 14px; }
-          .hc-title { font-size:21px; }
-          .hc-stats { gap:9px; }
-          .hc-stat { padding:13px; }
-          .hc-stat-value { font-size:18px; }
-          .hc-toolbar { align-items:stretch; }
-          .hc-search-wrap { flex-basis:100%; }
-          .hc-select { flex:1; min-width:0; }
-          .hc-result-count { width:100%; margin:0; }
-          .hc-tabs { overflow-x:auto; }
-          .hc-tab { padding:10px 11px; white-space:nowrap; }
-          .hc-modal { padding:19px; }
-          .hc-form-grid { grid-template-columns:1fr; }
-          .hc-field.full { grid-column:auto; }
+          .hb-catalog {
+            padding:20px 14px;
+          }
+
+          .hc-title {
+            font-size:21px;
+          }
+
+          .hc-stats {
+            gap:9px;
+          }
+
+          .hc-stat {
+            padding:13px;
+          }
+
+          .hc-stat-value {
+            font-size:18px;
+          }
+
+          .hc-toolbar {
+            align-items:stretch;
+          }
+
+          .hc-search-wrap {
+            flex-basis:100%;
+          }
+
+          .hc-select {
+            flex:1;
+            min-width:0;
+          }
+
+          .hc-result-count {
+            width:100%;
+            margin:0;
+          }
+
+          .hc-tabs {
+            overflow-x:auto;
+          }
+
+          .hc-tab {
+            padding:10px 11px;
+            white-space:nowrap;
+          }
+
+          .hc-modal {
+            padding:19px;
+          }
+
+          .hc-form-grid {
+            grid-template-columns:1fr;
+          }
+
+          .hc-field.full {
+            grid-column:auto;
+          }
         }
       `}</style>
 
@@ -1067,7 +1277,9 @@ export default function Products() {
                     onChange={handleFormChange}
                     placeholder="ဥပမာ - Zipper closure, inner pocket, adjustable strap"
                   />
-                  <span className="hc-help">အတည်ပြုထားတဲ့ Product Features တွေကိုသာ ဖြည့်ပါ။ Marketing Studio က ဒီအချက်တွေကို Post ထဲမှာ အသုံးပြုပါမယ်။</span>
+                  <span className="hc-help">
+                    အတည်ပြုထားတဲ့ Product Features တွေကိုသာ ဖြည့်ပါ။ Marketing Studio က ဒီအချက်တွေကို Post ထဲမှာ အသုံးပြုပါမယ်။
+                  </span>
                 </div>
 
                 <div className="hc-field">
