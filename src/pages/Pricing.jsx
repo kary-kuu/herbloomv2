@@ -6,7 +6,7 @@ const money = (value) =>
   `${new Intl.NumberFormat('en-US').format(Math.round(Number(value) || 0))} Ks`;
 
 const getProductName = (product) =>
-  product.name || product.productName || 'Unnamed Product';
+  product.name || product.productName || 'အမည်မရှိသော ကုန်ပစ္စည်း';
 
 // Keep the same field priority used by the Products page.
 const getProductPrice = (product) =>
@@ -122,17 +122,16 @@ export default function Pricing() {
     isRecommendedPriceSaved,
   ]);
 
-
   const handleSave = () => {
     if (!calculation || !selectedProduct) return;
 
     if (String(calculation.productId) !== String(selectedProduct.id)) {
-      setNotice('Please select the product used in this calculation.');
+      setNotice('ဒီတွက်ချက်မှုအတွက် အသုံးပြုထားသော ကုန်ပစ္စည်းကို ရွေးချယ်ပေးပါ။');
       return;
     }
 
     if (typeof updateRecord !== 'function') {
-      setNotice('Unable to update product. Please check AppContext.');
+      setNotice('ကုန်ပစ္စည်းကို ပြင်ဆင်၍မရပါ။ AppContext ကို စစ်ဆေးပေးပါ။');
       return;
     }
 
@@ -146,7 +145,7 @@ export default function Pricing() {
 
     setIsRecommendedPriceSaved(true);
     setCurrentPriceInput(String(newPrice));
-    setNotice('Selling price successfully updated in Products.');
+    setNotice('အကြံပြုရောင်းဈေးကို ကုန်ပစ္စည်းစာရင်းတွင် အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။');
   };
 
   const isCurrentCalculation = Boolean(calculation);
@@ -156,7 +155,7 @@ export default function Pricing() {
 
     if (difference > 0) return `+${money(difference)}`;
     if (difference < 0) return `-${money(Math.abs(difference))}`;
-    return 'No change';
+    return 'ပြောင်းလဲမှုမရှိပါ';
   };
 
   return (
@@ -512,27 +511,27 @@ export default function Pricing() {
 
       <div className="pricing-header">
         <div>
-          <div className="pricing-eyebrow">Finance & Growth</div>
-          <h1>Pricing Calculator</h1>
-          <p>Calculate a profitable selling price for your products.</p>
+          <div className="pricing-eyebrow">ငွေကြေးနှင့် လုပ်ငန်းတိုးတက်မှု</div>
+          <h1>ကုန်ပစ္စည်းဈေးနှုန်း တွက်ချက်စနစ်</h1>
+          <p>အမြတ်ရရှိနိုင်မည့် သင့်တော်သော ရောင်းဈေးကို တွက်ချက်ပါ။</p>
         </div>
       </div>
 
       {products.length === 0 ? (
         <div className="pricing-card pricing-empty">
-          <strong>No products found</strong>
-          Add a product in the Products page before using the calculator.
+          <strong>ကုန်ပစ္စည်း မတွေ့ရှိပါ</strong>
+          ဈေးနှုန်းတွက်ချက်ရန် ကုန်ပစ္စည်းစာမျက်နှာတွင် ကုန်ပစ္စည်းတစ်ခု အရင်ထည့်ပေးပါ။
         </div>
       ) : (
         <div className="pricing-layout">
           <section className="pricing-card">
-            <h2>Price Settings</h2>
+            <h2>ဈေးနှုန်း သတ်မှတ်ချက်များ</h2>
             <p className="pricing-subtitle">
-              သင့် Product ရဲ့ ကုန်ကျစရိတ်နဲ့ ရည်မှန်းထားတဲ့ Profit ကို သတ်မှတ်ပါ။
+              သင့်ကုန်ပစ္စည်း၏ ကုန်ကျစရိတ်နှင့် ရည်မှန်းထားသော အမြတ်ကို သတ်မှတ်ပါ။
             </p>
 
             <div className="pricing-field">
-              <label>Select Product</label>
+              <label>ကုန်ပစ္စည်း ရွေးချယ်ပါ</label>
               <select
                 value={selectedId}
                 onChange={(event) => {
@@ -552,12 +551,12 @@ export default function Pricing() {
             {selectedProduct && (
               <>
                 <div className="pricing-product-cost">
-                  <span>Product Cost Price</span>
+                  <span>ကုန်ပစ္စည်း ထုတ်လုပ်/ဝယ်ယူစရိတ်</span>
                   <strong>{money(productCost)}</strong>
                 </div>
 
                 <div className="pricing-field">
-                  <label>Current Selling Price</label>
+                  <label>လက်ရှိ ရောင်းဈေး</label>
                   <input
                     type="number"
                     min="0"
@@ -568,16 +567,16 @@ export default function Pricing() {
                       setIsRecommendedPriceSaved(false);
                       setNotice('');
                     }}
-                    placeholder="Enter current selling price"
+                    placeholder="လက်ရှိ ရောင်းဈေးကို ထည့်ပါ"
                   />
                   <small>
-                    ဒီဈေးနှုန်းကို comparison အတွက်သာ ပြင်နိုင်ပါတယ်။ Products ထဲမှာ သိမ်းရန် Recommended Price ကို Save လုပ်ပါ။
+                    ဤဈေးနှုန်းကို နှိုင်းယှဉ်ရန်အတွက်သာ ပြင်ဆင်နိုင်ပါသည်။ ကုန်ပစ္စည်းစာရင်းတွင် သိမ်းဆည်းလိုပါက အကြံပြုရောင်းဈေးကို သိမ်းဆည်းပါ။
                   </small>
                 </div>
 
                 <div className="pricing-two-columns">
                   <div className="pricing-field">
-                    <label>Packaging Cost (Ks)</label>
+                    <label>ထုပ်ပိုးစရိတ် (Ks)</label>
                     <input
                       type="number"
                       min="0"
@@ -590,7 +589,7 @@ export default function Pricing() {
                   </div>
 
                   <div className="pricing-field">
-                    <label>Delivery Cost (Ks)</label>
+                    <label>ပို့ဆောင်ခ (Ks)</label>
                     <input
                       type="number"
                       min="0"
@@ -605,7 +604,7 @@ export default function Pricing() {
 
                 <div className="pricing-two-columns">
                   <div className="pricing-field">
-                    <label>Target Profit Margin (%)</label>
+                    <label>ရည်မှန်းအမြတ်နှုန်း (%)</label>
                     <input
                       type="number"
                       min="0"
@@ -619,7 +618,7 @@ export default function Pricing() {
                   </div>
 
                   <div className="pricing-field">
-                    <label>Platform / Payment Fee (%)</label>
+                    <label>ဝန်ဆောင်ခ / ငွေပေးချေမှုခ (%)</label>
                     <input
                       type="number"
                       min="0"
@@ -634,10 +633,9 @@ export default function Pricing() {
                 </div>
 
                 <div className="pricing-product-cost">
-                  <span>Total Cost per Unit</span>
+                  <span>တစ်ခုချင်းစီအတွက် စုစုပေါင်းကုန်ကျစရိတ်</span>
                   <strong>{money(totalCost)}</strong>
                 </div>
-
               </>
             )}
 
@@ -645,10 +643,10 @@ export default function Pricing() {
 
             <div className="pricing-last">
               <div className="pricing-last-heading">
-                <h3>Recommended Price</h3>
+                <h3>အကြံပြုရောင်းဈေး</h3>
                 {calculation && (
                   <span className="pricing-last-badge">
-                    {calculation.saved ? 'Saved to Products' : 'Live Calculation'}
+                    {calculation.saved ? 'ကုန်ပစ္စည်းစာရင်းတွင် သိမ်းပြီး' : 'အလိုအလျောက် တွက်ချက်နေသည်'}
                   </span>
                 )}
               </div>
@@ -657,98 +655,92 @@ export default function Pricing() {
                 <div className="pricing-last-info">
                   <p>{calculation.productName}</p>
                   <strong>{money(calculation.recommendedPrice)}</strong>
-                  <small>Updates automatically as you change the pricing inputs.</small>
+                  <small>ဈေးနှုန်းသတ်မှတ်ချက်များ ပြောင်းလဲတိုင်း အလိုအလျောက် ပြန်လည်တွက်ချက်ပေးပါမည်။</small>
                 </div>
               ) : (
                 <div className="pricing-last-info">
-                  <p>Enter your pricing details.</p>
-                  <small>The recommended price will calculate automatically.</small>
+                  <p>ဈေးနှုန်းအချက်အလက်များ ထည့်သွင်းပေးပါ။</p>
+                  <small>အကြံပြုရောင်းဈေးကို အလိုအလျောက် တွက်ချက်ပေးပါမည်။</small>
                 </div>
               )}
             </div>
           </section>
 
           <section className="pricing-card">
-            <h2>Pricing Result</h2>
+            <h2>ဈေးနှုန်းတွက်ချက်မှု ရလဒ်</h2>
             <p className="pricing-subtitle">
-              Your recommended selling price and profit breakdown.
+              အကြံပြုရောင်းဈေးနှင့် အမြတ်အစွန်း အသေးစိတ်ကို ကြည့်ရှုပါ။
             </p>
 
             {!isCurrentCalculation ? (
               <div className="pricing-empty">
-                <strong>Recommended price will appear here</strong>
+                <strong>အကြံပြုရောင်းဈေးကို ဤနေရာတွင် ဖော်ပြပေးပါမည်။</strong>
                 {!selectedProduct
-                  ? 'Select a product to begin.'
+                  ? 'စတင်ရန် ကုန်ပစ္စည်းတစ်ခု ရွေးချယ်ပါ။'
                   : productCost <= 0
-                    ? 'Please add this product’s Cost Price in Products first.'
-                    : 'Keep the combined margin and fee below 100%.'}
-                {calculation && (
-                  <div style={{ marginTop: 14, fontSize: 11 }}>
-                    Current recommendation: {calculation.productName} —{' '}
-                    {money(calculation.recommendedPrice)}
-                  </div>
-                )}
+                    ? 'ကျေးဇူးပြု၍ ကုန်ပစ္စည်းစာမျက်နှာတွင် ကုန်ကျစရိတ်ကို အရင်ထည့်ပေးပါ။'
+                    : 'အမြတ်နှုန်းနှင့် ဝန်ဆောင်ခ ပေါင်းစုပမာဏသည် ၁၀၀% အောက် ဖြစ်ရပါမည်။'}
               </div>
             ) : (
               <>
                 <div className="pricing-result">
                   <div className="pricing-result-label">
-                    RECOMMENDED SELLING PRICE
+                    အကြံပြုရောင်းဈေး
                   </div>
                   <div className="pricing-result-price">
                     {money(calculation.recommendedPrice)}
                   </div>
                   <div className="pricing-result-note">
-                    Based on your cost, target margin and fees.
+                    ကုန်ကျစရိတ်၊ ရည်မှန်းအမြတ်နှုန်းနှင့် ဝန်ဆောင်ခတို့အပေါ် မူတည်၍ တွက်ချက်ထားပါသည်။
                   </div>
                 </div>
 
                 <div className="pricing-breakdown">
                   <div className="pricing-breakdown-row">
-                    <span>Product Cost</span>
+                    <span>ကုန်ပစ္စည်းစရိတ်</span>
                     <strong>{money(calculation.productCost)}</strong>
                   </div>
                   <div className="pricing-breakdown-row">
-                    <span>Packaging Cost</span>
+                    <span>ထုပ်ပိုးစရိတ်</span>
                     <strong>{money(calculation.packagingCost)}</strong>
                   </div>
                   <div className="pricing-breakdown-row">
-                    <span>Delivery Cost</span>
+                    <span>ပို့ဆောင်ခ</span>
                     <strong>{money(calculation.deliveryCost)}</strong>
                   </div>
                   <div className="pricing-breakdown-row total">
-                    <span>Total Cost</span>
+                    <span>စုစုပေါင်း ကုန်ကျစရိတ်</span>
                     <strong>{money(calculation.totalCost)}</strong>
                   </div>
                   <div className="pricing-breakdown-row">
-                    <span>Platform / Payment Fee</span>
+                    <span>ဝန်ဆောင်ခ / ငွေပေးချေမှုခ</span>
                     <strong>{money(calculation.platformFee)}</strong>
                   </div>
                   <div className="pricing-breakdown-row">
-                    <span>Target Profit Margin</span>
+                    <span>ရည်မှန်းအမြတ်နှုန်း</span>
                     <strong>{calculation.targetMargin}%</strong>
                   </div>
                 </div>
 
                 <div className="pricing-profit">
-                  <span>Expected Profit per Unit</span>
+                  <span>တစ်ခုရောင်းလျှင် မျှော်မှန်းအမြတ်</span>
                   <strong>{money(calculation.expectedProfit)}</strong>
                 </div>
 
                 <div className="pricing-comparison">
                   <div className="pricing-comparison-title">
-                    Current Price vs Recommended Price
+                    လက်ရှိရောင်းဈေးနှင့် အကြံပြုရောင်းဈေး နှိုင်းယှဉ်ချက်
                   </div>
                   <div className="pricing-comparison-row">
-                    <span>Current Selling Price</span>
+                    <span>လက်ရှိ ရောင်းဈေး</span>
                     <strong>{money(calculation.currentPrice)}</strong>
                   </div>
                   <div className="pricing-comparison-row">
-                    <span>Recommended Price</span>
+                    <span>အကြံပြု ရောင်းဈေး</span>
                     <strong>{money(calculation.recommendedPrice)}</strong>
                   </div>
                   <div className="pricing-comparison-row">
-                    <span>Price Difference</span>
+                    <span>ဈေးနှုန်း ကွာခြားချက်</span>
                     <strong>
                       {formatDifference(
                         calculation.recommendedPrice,
@@ -757,7 +749,7 @@ export default function Pricing() {
                     </strong>
                   </div>
                   <div className="pricing-comparison-row">
-                    <span>Actual Profit Margin</span>
+                    <span>အမှန်တကယ် အမြတ်နှုန်း</span>
                     <strong>
                       {calculation.actualMargin.toFixed(1)}%
                     </strong>
@@ -770,14 +762,14 @@ export default function Pricing() {
                   disabled={calculation.saved}
                 >
                   {calculation.saved
-                    ? '✓ Price Saved to Products'
-                    : 'Save Recommended Price to Products'}
+                    ? '✓ ရောင်းဈေးကို ကုန်ပစ္စည်းစာရင်းတွင် သိမ်းပြီးပါပြီ'
+                    : 'အကြံပြုရောင်းဈေးကို သိမ်းဆည်းမည်'}
                 </button>
 
                 <div className="pricing-notice">
                   {calculation.saved
-                    ? 'ဒီဈေးနှုန်းကို Products page မှာ update လုပ်ပြီးပါပြီ။'
-                    : 'ဒီဈေးနှုန်းကို Products page မှာ မပြောင်းသေးပါဘူး။ Save ကိုနှိပ်မှသာ update ဖြစ်ပါမယ်။'}
+                    ? 'ဤရောင်းဈေးကို ကုန်ပစ္စည်းစာမျက်နှာတွင် အောင်မြင်စွာ ပြင်ဆင်ပြီးပါပြီ။'
+                    : 'ဤရောင်းဈေးကို ကုန်ပစ္စည်းစာရင်းတွင် မပြင်ဆင်ရသေးပါ။ သိမ်းဆည်းရန် ခလုတ်ကို နှိပ်ပါ။'}
                 </div>
               </>
             )}
